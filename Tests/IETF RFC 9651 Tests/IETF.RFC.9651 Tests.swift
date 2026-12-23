@@ -1,5 +1,4 @@
 import Byte
-import Foundation
 import IETF_RFC_4648
 import IETF_RFC_8259
 import IETF_RFC_9110
@@ -17,7 +16,7 @@ import Testing
         ("string", 14), ("string-generated", 256), ("token", 6), ("token-generated", 256),
     ])
     func `parses and serialises as the shared suite of the working group says`(file: String, count: Int) throws {
-        let cases = try Self.cases(file)
+        let cases = try Self.cases(Self.parsing[file])
         #expect(cases.count == count)
         for test in cases {
             let name = try #require(test["name"]?.string)
@@ -41,7 +40,7 @@ import Testing
 
     @Test(arguments: [("key-generated", 380), ("number", 17), ("string-generated", 33), ("token-generated", 125)])
     func `serialises or refuses as the shared suite of the working group says`(file: String, count: Int) throws {
-        let cases = try Self.cases("serialisation-tests/\(file)")
+        let cases = try Self.cases(Self.serialisation[file])
         #expect(cases.count == count)
         for test in cases {
             let name = try #require(test["name"]?.string)
@@ -62,9 +61,8 @@ import Testing
         case dictionary(IETF.RFC.`9651`.Dictionary)
     }
 
-    private static func cases(_ file: String) throws -> [IETF.RFC.`8259`.Value] {
-        let url = Bundle.module.bundleURL.appending(path: "Fixtures/\(file).json")
-        let bytes = try Data(contentsOf: url).map { Byte(bitPattern: $0) }
+    private static func cases(_ json: String?) throws -> [IETF.RFC.`8259`.Value] {
+        let bytes = try #require(json).utf8.map { Byte(bitPattern: $0) }
         return try Array(#require(try IETF.RFC.`8259`.Decode.parse(bytes).array))
     }
 
