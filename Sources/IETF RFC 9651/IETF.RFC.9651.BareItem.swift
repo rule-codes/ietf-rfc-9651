@@ -166,7 +166,7 @@ extension IETF.RFC.`9651`.BareItem {
                     output.append(Character(Unicode.Scalar(byte)))
                 } else {
                     output += "%"
-                    output += CollectionOfOne(Byte(bitPattern: byte)).hex.encoded()
+                    output += CollectionOfOne(Byte(bitPattern: byte)).hex.encoded(case: .lower)
                 }
             }
             output += "\""
