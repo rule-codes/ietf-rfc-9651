@@ -12,7 +12,7 @@ extension IETF.RFC.`9651` {
 
 extension IETF.RFC.`9651`.Date {
 
-    init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
+    public init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
         try scanner.expect(UInt8(ascii: "@"))
         guard case .integer(let seconds) = try scanner.number() else { throw .character(UInt8(ascii: ".")) }
         self.init(seconds: seconds)

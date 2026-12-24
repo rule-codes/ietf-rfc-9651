@@ -42,7 +42,7 @@ extension IETF.RFC.`9651`.Item {
 
 extension IETF.RFC.`9651`.Item {
 
-    init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
+    public init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
         value = try .init(&scanner)
         parameters = try .init(&scanner)
     }

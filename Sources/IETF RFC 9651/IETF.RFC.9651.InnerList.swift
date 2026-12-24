@@ -15,7 +15,7 @@ extension IETF.RFC.`9651` {
 
 extension IETF.RFC.`9651`.InnerList {
 
-    init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
+    public init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
         try scanner.expect(UInt8(ascii: "("))
         items = []
         scanner.skipSpaces()

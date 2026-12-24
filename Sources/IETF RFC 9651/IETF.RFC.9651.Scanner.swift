@@ -2,11 +2,16 @@ import IETF_RFC_9110
 
 extension IETF.RFC.`9651` {
 
-    struct Scanner {
+    public struct Scanner: Sendable {
 
-        var rest: Substring.UTF8View
+        public var rest: Substring.UTF8View
 
-        let edition: Edition
+        public let edition: Edition
+
+        public init(_ text: some StringProtocol, edition: Edition = .`9651`) {
+            rest = Substring(Swift::String(text)).utf8
+            self.edition = edition
+        }
     }
 }
 
@@ -26,7 +31,7 @@ extension IETF.RFC.`9651`.Scanner {
         edition: IETF.RFC.`9651`.Edition = .`9651`,
         _ body: (inout Self) throws(IETF.RFC.`9651`.Error) -> Value
     ) throws(IETF.RFC.`9651`.Error) -> Value {
-        var scanner = Self(rest: Substring(text).utf8, edition: edition)
+        var scanner = Self(text, edition: edition)
         let value = try body(&scanner)
         if let byte = scanner.rest.first { throw .character(byte) }
         return value

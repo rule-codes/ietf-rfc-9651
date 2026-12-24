@@ -8,7 +8,7 @@ extension IETF.RFC.`9651` {
 
 extension IETF.RFC.`9651`.Member {
 
-    init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
+    public init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
         self =
             scanner.rest.first == UInt8(ascii: "(")
             ? .innerList(try .init(&scanner))

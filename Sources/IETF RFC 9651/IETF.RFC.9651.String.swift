@@ -17,7 +17,7 @@ extension IETF.RFC.`9651` {
 
 extension IETF.RFC.`9651`.String {
 
-    init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
+    public init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
         try scanner.expect(UInt8(ascii: "\""))
         var bytes: [UInt8] = []
         while !scanner.consume(UInt8(ascii: "\"")) {

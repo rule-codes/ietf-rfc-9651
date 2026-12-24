@@ -28,7 +28,7 @@ extension IETF.RFC.`9651`.BareItem {
 
 extension IETF.RFC.`9651`.BareItem {
 
-    init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
+    public init(_ scanner: inout IETF.RFC.`9651`.Scanner) throws(IETF.RFC.`9651`.Error) {
         guard let first = scanner.rest.first else { throw .end }
         switch first {
         case UInt8(ascii: "-"), UInt8(ascii: "0")...UInt8(ascii: "9"):
