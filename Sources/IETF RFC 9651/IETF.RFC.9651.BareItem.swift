@@ -99,7 +99,7 @@ extension IETF.RFC.`9651`.Scanner {
             let bytes = IETF.RFC.`4648`.Base64.decode(
                 content,
                 strictness: .init(rejectWhitespace: true, rejectNonzeroTrailingBits: false),
-                padding: .omitted
+                padding: .optional
             )
         else { throw .base64 }
         return bytes
