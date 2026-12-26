@@ -31,7 +31,7 @@ extension IETF.RFC.`9651`.OrderedMap: RandomAccessCollection {
     public var endIndex: Int { Int(bitPattern: storage.count) }
 
     public subscript(position: Int) -> (key: IETF.RFC.`9651`.Key, value: Value) {
-        storage.entry(at: .init(Ordinal(UInt(position))))
+        storage.entry(at: .init(Ordinal(UInt(bitPattern: position))))
     }
 }
 

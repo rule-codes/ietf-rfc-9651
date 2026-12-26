@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/IETF RFC 9651/IETF.RFC.9651.OrderedMap.swift subscript call",
+    "digest": "197496930dc42656-446c3414ec074c85",
+    "claim": "precondition",
+    "reason": "RandomAccessCollection fixes the signature of subscript(position:): it can neither throw nor give nothing. The position must be at least 0 and below endIndex, as for Array; UInt(bitPattern:) turns a negative one into a number past the end. The test 'a position before the first or past the last member stops the process' holds both ends.",
+    "writer": 9275
+  },
+  {
+    "place": "Sources/IETF RFC 9651/IETF.RFC.9651.Scanner.swift word index",
+    "digest": "aefe23f158c49f22-353e57682c588262",
+    "claim": "safe",
+    "reason": "word is a copy of rest taken at the start of this function. After it rest only loses bytes at its front, through next(where:) and drop(while:), so rest.startIndex lies between the first and the last index of word.",
+    "writer": 9275
+  }
+]

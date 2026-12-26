@@ -63,22 +63,24 @@ extension IETF.RFC.`9651`.Scanner {
     mutating func number() throws(IETF.RFC.`9651`.Error) -> IETF.RFC.`9651`.BareItem {
         let sign: Int64 = consume(UInt8(ascii: "-")) ? -1 : 1
         let whole = try digits(limit: 15)
-        guard consume(UInt8(ascii: ".")) else { return .integer(try .init(sign * whole.value)) }
+        guard consume(UInt8(ascii: ".")) else { return .integer(try .init(sign &* whole.value)) }
         guard whole.count <= 12 else { throw .range }
         let fraction = try digits(limit: 3)
-        var thousandths = whole.value
-        for _ in 0..<3 { thousandths *= 10 }
-        var remainder = fraction.value
-        for _ in fraction.count..<3 { remainder *= 10 }
-        return .decimal(try .init(thousandths: sign * (thousandths + remainder)))
+        let remainder =
+            switch fraction.count {
+            case 1: fraction.value &* 100
+            case 2: fraction.value &* 10
+            default: fraction.value
+            }
+        return .decimal(try .init(thousandths: sign &* (whole.value &* 1000 &+ remainder)))
     }
 
     private mutating func digits(limit: Int) throws(IETF.RFC.`9651`.Error) -> (value: Int64, count: Int) {
-        var value = Int64(try next(where: ASCII.Classification.isDigit) - UInt8(ascii: "0"))
+        var value = Int64(try next(where: ASCII.Classification.isDigit) &- UInt8(ascii: "0"))
         var count = 1
         while let byte = rest.first, ASCII.Classification.isDigit(byte) {
             guard count < limit else { throw .range }
-            value = value * 10 + Int64(byte - UInt8(ascii: "0"))
+            value = value &* 10 &+ Int64(byte &- UInt8(ascii: "0"))
             count += 1
             rest.removeFirst()
         }
@@ -122,12 +124,14 @@ extension IETF.RFC.`9651`.Scanner {
     }
 
     private mutating func nibble() throws(IETF.RFC.`9651`.Error) -> UInt8 {
-        let byte = try next {
-            ASCII.Classification.isHexDigit($0) && !ASCII.Classification.isUppercase($0)
-        }
-        guard let value = IETF.RFC.`4648`.Base16.decode(nibble: ASCII.Code(unchecked: Byte(bitPattern: byte))) else {
+        let byte = try next { !ASCII.Classification.isUppercase($0) }
+        let code: ASCII.Code
+        do throws(ASCII.Code.Error) {
+            code = try ASCII.Code(Byte(bitPattern: byte))
+        } catch {
             throw .character(byte)
         }
+        guard let value = IETF.RFC.`4648`.Base16.decode(nibble: code) else { throw .character(byte) }
         return value
     }
 }

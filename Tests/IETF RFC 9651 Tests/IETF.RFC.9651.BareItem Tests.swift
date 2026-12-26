@@ -60,7 +60,7 @@ import Testing
         arguments: [
             ("%", .end), ("%a", .character(0x61)), ("%\"", .end), ("%\"a", .end), ("%\"\n\"", .character(0x0A)),
             ("%\"ü\"", .character(0xC3)), ("%\"%", .end), ("%\"%c", .end), ("%\"%C3%bc\"", .character(0x43)),
-            ("%\"%c\"", .character(0x22)), ("%\"%c3\"", .utf8), ("%\"%ed%a0%80\"", .utf8), ("%\"%c0%80\"", .utf8),
+            ("%\"%c\"", .character(0x22)), ("%\"%cg\"", .character(0x67)), ("%\"%cü\"", .character(0xC3)), ("%\"%c3\"", .utf8), ("%\"%ed%a0%80\"", .utf8), ("%\"%c0%80\"", .utf8),
         ] as [(String, IETF.RFC.`9651`.Error?)]
     )
     func `a display string fails at each step of its algorithm`(text: String, error: IETF.RFC.`9651`.Error?) {

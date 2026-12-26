@@ -29,4 +29,18 @@ import Testing
         #expect(map != [a: .boolean(true)])
         #expect(map != [a: .boolean(true), b: .boolean(true)])
     }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a position before the first or past the last member stops the process`() async throws {
+        await #expect(processExitsWith: .failure) {
+            let map: IETF.RFC.`9651`.Parameters = [try .init("a"): .boolean(true)]
+            _ = map[map.endIndex]
+        }
+        await #expect(processExitsWith: .failure) {
+            let map: IETF.RFC.`9651`.Parameters = [try .init("a"): .boolean(true)]
+            _ = map[-1]
+        }
+        let map: IETF.RFC.`9651`.Parameters = [try .init("a"): .boolean(true)]
+        #expect(map[0].value == .boolean(true))
+    }
 }

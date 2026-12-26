@@ -62,7 +62,7 @@ extension IETF.RFC.`9651`.Scanner {
     }
 
     mutating func consume(_ byte: UInt8) -> Bool {
-        guard rest.first == byte else { return false }
+        guard let first = rest.first, first == byte else { return false }
         rest.removeFirst()
         return true
     }
