@@ -28,6 +28,12 @@ extension IETF.RFC.`9651`.InnerList {
         parameters = try .init(&scanner)
     }
 
+    public var text: Swift::String {
+        var output = ""
+        append(to: &output)
+        return output
+    }
+
     func append(to output: inout Swift::String) {
         output += "("
         for index in items.indices {

@@ -37,4 +37,11 @@ import Testing
         let text = "(" + (0..<256).map(String.init).joined(separator: " ") + ")"
         #expect(try IETF.RFC.`9651`.List(text).text == text)
     }
+
+    @Test
+    func `one member is written without its key, as an item or as an inner list`() throws {
+        let dictionary = try IETF.RFC.`9651`.Dictionary("a=1, b=2;x=1;y=2, c=(a   b    c);q, d")
+        #expect(dictionary.map(\.value.text) == ["1", "2;x=1;y=2", "(a b c);q", "?1"])
+        #expect(IETF.RFC.`9651`.InnerList([], parameters: [.init(unchecked: "created"): .integer(try .init(1))]).text == "();created=1")
+    }
 }

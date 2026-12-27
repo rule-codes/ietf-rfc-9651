@@ -15,6 +15,12 @@ extension IETF.RFC.`9651`.Member {
             : .item(try .init(&scanner))
     }
 
+    public var text: Swift::String {
+        var output = ""
+        append(to: &output)
+        return output
+    }
+
     func append(to output: inout Swift::String) {
         switch self {
         case .item(let item): item.append(to: &output)

@@ -12,6 +12,10 @@ extension IETF.RFC.`9651` {
             }
             self.text = Swift::String(text)
         }
+
+        public init(unchecked text: Swift::String) {
+            self.text = text
+        }
     }
 }
 

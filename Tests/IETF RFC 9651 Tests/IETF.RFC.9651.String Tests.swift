@@ -26,4 +26,9 @@ import Testing
         let text = String(repeating: "a", count: 1024)
         #expect(try IETF.RFC.`9651`.Item("\"\(text)\"").value == .string(IETF.RFC.`9651`.String(text)))
     }
+
+    @Test
+    func `a string known to be right is written without a check`() throws {
+        #expect(try IETF.RFC.`9651`.String(unchecked: "@method") == IETF.RFC.`9651`.String("@method"))
+    }
 }

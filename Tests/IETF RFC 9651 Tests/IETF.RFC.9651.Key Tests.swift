@@ -19,4 +19,9 @@ import Testing
     func `refuses any other text`(text: String, error: IETF.RFC.`9651`.Error) {
         #expect(throws: error) { try IETF.RFC.`9651`.Key(text) }
     }
+
+    @Test
+    func `a key known to be right is written without a check`() throws {
+        #expect(try IETF.RFC.`9651`.Key(unchecked: "sha-256") == IETF.RFC.`9651`.Key("sha-256"))
+    }
 }

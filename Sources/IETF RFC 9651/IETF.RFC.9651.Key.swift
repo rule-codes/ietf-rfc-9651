@@ -9,6 +9,10 @@ extension IETF.RFC.`9651` {
         public init(_ text: some StringProtocol) throws(Error) {
             self.text = try Scanner.whole(Swift::String(text)) { scanner throws(Error) in try scanner.key() }
         }
+
+        public init(unchecked text: Swift::String) {
+            self.text = text
+        }
     }
 }
 
