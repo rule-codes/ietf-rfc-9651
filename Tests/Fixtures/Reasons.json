@@ -1,16 +1,23 @@
 [
   {
     "place": "Sources/IETF RFC 9651/IETF.RFC.9651.OrderedMap.swift subscript call",
-    "digest": "197496930dc42656-446c3414ec074c85",
+    "digest": "c70fc8687127f344-cf6f008aefef4cbf",
     "claim": "precondition",
     "reason": "RandomAccessCollection fixes the signature of subscript(position:): it can neither throw nor give nothing. The position must be at least 0 and below endIndex, as for Array; UInt(bitPattern:) turns a negative one into a number past the end. The test 'a position before the first or past the last member stops the process' holds both ends.",
-    "writer": 9275
+    "writer": 9871
   },
   {
     "place": "Sources/IETF RFC 9651/IETF.RFC.9651.Scanner.swift word index",
-    "digest": "aefe23f158c49f22-353e57682c588262",
+    "digest": "9a492ba40f770d30-b5601c73abac3067",
     "claim": "safe",
-    "reason": "word is a copy of rest taken at the start of this function. After it rest only loses bytes at its front, through next(where:) and drop(while:), so rest.startIndex lies between the first and the last index of word.",
-    "writer": 9275
+    "reason": "word is a copy of rest taken at the start of this function. After it rest only loses bytes at its front, through next(where:) and drop(while:), so rest.startIndex lies between the first and the last index of word. Two forms the tool proves were measured and refused as slower: cutting by the counted length, and dropLast(rest.count), took 211 to 230 ns for a short key or token against 165 to 169 (release build, medians of five alternating runs).",
+    "writer": 9871
+  },
+  {
+    "place": "Sources/IETF RFC 9651/IETF.RFC.9651.Decimal.swift IETF.RFC.`9651`.Decimal.init unrun",
+    "digest": "5839831ae3a11f77",
+    "claim": "unreachable",
+    "reason": "The text is value.description of a Double, one line above: digits with a point and at most three digits of exponent, or inf, -inf or nan. Format128.text reads each of these, and its exponents reach past those of every Double, so it has nothing to refuse; infinity, nan and 1e300 are refused after it, as the tests show. The compiler asks for the branch because text can throw for other texts, and the lint refuses try? in its place.",
+    "writer": 9871
   }
 ]
