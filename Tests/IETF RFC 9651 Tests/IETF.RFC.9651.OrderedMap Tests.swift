@@ -1,4 +1,5 @@
 import IETF_RFC_9651
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite struct `IETF.RFC.9651.OrderedMap Tests` {
@@ -30,7 +31,7 @@ import Testing
         #expect(map != [a: .boolean(true), b: .boolean(true)])
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a position before the first or past the last member stops the process`() async throws {
         await #expect(processExitsWith: .failure) {
             let map: IETF.RFC.`9651`.Parameters = [try .init("a"): .boolean(true)]
